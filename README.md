@@ -93,14 +93,48 @@ instead of first, leaving `backend.base_url` as the placeholder until then.
 
 ## What still needs a per-client decision
 
-- The colour palette in `css/styles.css`'s `:root` block (`--navy`,
-  `--red`, `--gold`, fonts) — a placeholder scheme, not any client's real
-  brand.
-- The hero image (`.hero` in `css/styles.css` — currently a plain colour;
-  add the `url(...)` back in once there's a real photo).
+- The colour palette in `css/styles.css`'s `:root` block (`--brand`,
+  `--accent`, `--highlight` and the rest) — a placeholder scheme, not any
+  client's real brand. Take it from their logo.
+- The look: `look:` in `_data/site.yml` (see "Looks" below).
+- The hero photo: the hero block's `image` field (see "Hero photo" below).
+  With no photo the hero is a plain colour.
 - Whether this client needs more block types, more pages, or fields this
   template doesn't have yet — add them the same way the original site did:
   new `_includes/blocks/*.html` + a matching entry in `admin/config.yml`.
+
+## Looks (added 2026-11-26)
+
+A look is the site's heading font and shape, never its colours. Set it with
+`look:` in `_data/site.yml`; the token sets are under "LOOKS" near the end of
+`css/styles.css`, and `_includes/head.html` preloads the matching font.
+
+| look | for | heading font |
+|---|---|---|
+| `workshop` | auto repair, locksmiths, roofing, trades | Anton, condensed caps |
+| `heritage` | long-established shops | Lora, bold serif |
+| `cleanpro` | HVAC, plumbing, electrical, cleaning (template default) | Inter, heavy sans |
+| `editorial` | salons, spas, dentists | Lora, lighter and larger |
+
+All three fonts are self-hosted from `fonts/` with their OFL licences. A
+browser downloads only the face the look uses. The reasoning and the decision
+are in `ops/design/2026-11-26-spec-site-visual-upgrade-draft.md`.
+
+## Hero photo (added 2026-11-26)
+
+Give the hero block an `image` (with `image_width`, `image_height` and
+`image_alt`) and it fills the banner under a veil coloured by `--hero-veil`.
+`align: left` puts the words on the left, for a photo whose subject sits on
+the right; `image_position` (e.g. `72% 40%`) keeps the subject in view when a
+phone crops it. Add `image_mobile`, the same photo about 800px wide, and
+phones load that instead: on Bodie's spec build it took mobile performance
+from 98 to 100. Keep the full-size hero under about 150KB (WebP). Never
+lazy-load it.
+
+## Team photos (added 2026-11-26)
+
+A person in `_data/team.yml` with a `photo` gets a portrait on top of their
+card, cropped to 4:5 (supply about 480x600). Only a real photo of that person.
 
 ## Changing the typography
 

@@ -1,6 +1,22 @@
 {%- comment -%}
-  The big banner at the top of a page. The background is drawn from :root
-  tokens, not a photograph.
+  The big banner at the top of a page. With no photograph the background is
+  drawn from :root tokens. With "image" set, the photo fills the banner under
+  a darkening veil (--hero-veil) so the heading stays readable.
+
+  On the block:
+    image            the photograph (wide, with room for the heading)
+    image_width/_height  its size in pixels - stops the page jumping as it loads
+    image_alt        what the photo shows, for people who can't see it
+    image_mobile     optional: the same photo about 800px wide. Phones load it
+                     instead, which is what keeps mobile performance at 100
+    image_position   which part of the photo stays in view when the screen
+                     crops it, e.g. "70% 50%" keeps the right-hand side
+    align            "left" puts the words on the left over a photo whose
+                     subject is on the right; the default is centred
+
+  The photo is a real <img>, not a CSS background, so the browser fetches it
+  first: it is the largest thing on the page and Lighthouse times it (LCP).
+  Never lazy-load it.
 
   The event countdown that used to hang off this block was removed 2026-09-20:
   the include it called was never carried over from wwca-site, so the whole
@@ -8,7 +24,10 @@
   and needs show_start + show_days in _data/site.yml to be ported properly.
 {%- endcomment -%}
 {%- assign b = include.b -%}
-  <div class="hero">
+  <div class="hero{% if b.image %} hero-photo{% endif %}{% if b.align == 'left' %} hero-left{% endif %}">
+    {%- if b.image %}
+    <img class="hero-img" src="{{ b.image }}" {% if b.image_mobile %}srcset="{{ b.image_mobile }} 800w, {{ b.image }} {{ b.image_width | default: 1600 }}w" sizes="100vw" {% endif %}{% if b.image_width %}width="{{ b.image_width }}" height="{{ b.image_height }}" {% endif %}alt="{{ b.image_alt }}" fetchpriority="high"{% if b.image_position %} style="object-position:{{ b.image_position }}"{% endif %}>
+    {%- endif %}
     <div class="wrap">
       {%- if b.badge %}
       <p class="datebadge">{% include md.html text=b.badge inline=true %}</p>

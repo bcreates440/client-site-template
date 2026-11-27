@@ -10,6 +10,16 @@
    client's brand and nothing else in this file needs touching.
    `ruby check.rb` fails if a colour is written anywhere but :root.
    =========================================================================== */
+/* ---------- FONTS ----------
+   Self-hosted and OFL-licensed (the licences are in fonts/). A browser only
+   downloads a face the page actually uses, so declaring all three costs
+   nothing: the site's look (see LOOKS, near the end) picks which one. */
+@font-face{font-family:"Anton";src:url("../fonts/anton-latin.woff2") format("woff2");
+  font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("../fonts/inter-latin-var.woff2") format("woff2");
+  font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Lora";src:url("../fonts/lora-var.woff2") format("woff2");
+  font-weight:400 700;font-style:normal;font-display:swap}
 :root{
   /* --brand: dark surfaces - header, footer, dark bands, dark buttons.
      Must be dark enough for white text to sit on it (4.5:1 or better). */
@@ -57,6 +67,7 @@
   --display:"Arial Black","Segoe UI",system-ui,Impact,sans-serif;
   --display-case:uppercase;  /* `none` for a softer, less shouty site */
   --display-weight:normal;   /* a lighter face usually wants 600-700 here */
+  --display-tracking:normal; /* letter-spacing on headings; the looks tune it */
   /* --ui: the small uppercase labels - buttons, eyebrows, table headers.
      Keep this a sans even when --display is a serif: uppercase serif at
      label size reads dated. */
@@ -80,7 +91,7 @@ img{max-width:100%;height:auto;display:block}
 a{color:var(--red);text-decoration-thickness:.08em;text-underline-offset:.18em}
 a:hover{color:var(--red-dark)}
 h1,h2,h3,h4{font-family:var(--display);font-weight:var(--display-weight);
-  line-height:1.16;margin:0 0 .5em}
+  letter-spacing:var(--display-tracking);line-height:1.16;margin:0 0 .5em}
 h1{font-size:clamp(2rem,5.2vw,3.5rem);text-transform:var(--display-case)}
 h2{font-size:clamp(1.5rem,3.4vw,2.35rem);text-transform:var(--display-case)}
 h3{font-size:1.2rem}
@@ -168,10 +179,28 @@ hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
 .hero .wrap{position:relative;padding-block:clamp(3rem,9vw,6.5rem)}
 .hero h1{text-shadow:0 2px 18px rgba(0,0,0,.45);margin-bottom:.35em}
 .hero p{color:var(--on-brand);max-width:660px;margin-inline:auto}
+/* A hero with a photograph (the block's "image" field). The photo is a real
+   <img>, not a CSS background, so it loads first: it is the largest thing on
+   the page and Lighthouse times it (LCP). The veil keeps the words readable;
+   --hero-veil sets its colour. */
+.hero-photo{display:flex;align-items:center;min-height:clamp(30rem,72vh,46rem);overflow:hidden}
+.hero-photo .wrap{width:100%}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;z-index:0}
+.hero::before{z-index:1}
+.hero .wrap{z-index:2}
+.hero-photo h1{font-size:clamp(2.5rem,6.6vw,4.8rem);line-height:1.02}
+/* Words on the left, over a photo whose subject sits on the right. The veil
+   runs dark-to-light across the picture instead of top-to-bottom. */
+.hero-left{text-align:left}
+.hero-left .wrap > *{max-width:40rem}
+.hero-left p{margin-inline:0}
+.hero-left .btn-row.center{justify-content:flex-start}
+.hero-left.hero-photo::before{background:linear-gradient(90deg,rgba(var(--hero-veil),.9) 0%,
+  rgba(var(--hero-veil),.68) 50%,rgba(var(--hero-veil),.2) 100%)}
 .datebadge{display:inline-block;background:var(--red);color:var(--on-dark);font-family:var(--ui);
   text-transform:uppercase;letter-spacing:.09em;font-size:clamp(.95rem,2.2vw,1.2rem);
   padding:.55rem 1.3rem;border-radius:999px;margin-bottom:1.1rem}
-.hero-sub{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;
+.hero-sub{font-family:var(--hero-sub-font,var(--display));text-transform:uppercase;letter-spacing:.06em;
   font-size:clamp(1rem,2.4vw,1.35rem);color:var(--on-dark);margin-bottom:1.6rem}
 .pagehead{background:var(--navy);color:var(--on-dark);text-align:center}
 .pagehead .wrap{padding-block:clamp(2.2rem,5vw,3.4rem)}
@@ -388,14 +417,20 @@ tbody tr:nth-child(even){background:var(--stripe)}
 .band-navy .checks li::before{color:var(--accent-pale)}
 
 /* ---------- PEOPLE ---------- */
-.people{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;list-style:none;
-  margin:0;padding:0}
+/* Cards size themselves (14-17rem wide) and centre under a centred heading,
+   so two people don't sit stranded on the left of a four-column grid. */
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,17rem));gap:1.2rem;
+  list-style:none;margin:0;padding:0;justify-content:start}
+.center + .people{justify-content:center}
 .person{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
   padding:1.2rem}
 .person b{display:block;font-size:1.05rem;color:var(--navy)}
 .person .role{display:block;font-family:var(--ui);text-transform:uppercase;
   font-size:.74rem;letter-spacing:.09em;color:var(--red);margin:.15rem 0 .5rem}
 .person a{word-break:break-word}
+.person-photo{padding:0;overflow:hidden}
+.person-photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.person-photo .pad{padding:1rem 1.2rem 1.2rem}
 
 /* ---------- GALLERY ---------- */
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
@@ -425,6 +460,32 @@ tbody tr:nth-child(even){background:var(--stripe)}
   display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between;
   font-size:.86rem;color:var(--on-brand-faint)}
 
+/* ---------- LOOKS ----------
+   A look is a site's typography and shape, never its colours: colours come
+   from the client's own brand in the token block at the top of this file.
+   Pick one with `look:` in _data/site.yml. No colours in here - check.rb
+   fails any colour written outside the token block.
+     workshop   auto repair, locksmiths, roofing, trades: tall condensed caps
+     heritage   long-established shops: a warm serif, sentence case
+     cleanpro   HVAC, plumbing, electrical, cleaning: a bold modern sans
+     editorial  salons, spas, dentists: a lighter serif, big and quiet */
+html[data-look="workshop"]{--display:"Anton","Arial Narrow",Impact,sans-serif;
+  --display-case:uppercase;--display-weight:400;--display-tracking:.012em;--radius:4px}
+html[data-look="heritage"]{--display:"Lora",Georgia,"Times New Roman",serif;
+  --display-case:none;--display-weight:700;--display-tracking:-.01em;--radius:6px;
+  --hero-sub-font:var(--ui)}
+html[data-look="cleanpro"]{--display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display-case:none;--display-weight:800;--display-tracking:-.028em;--radius:14px}
+html[data-look="editorial"]{--display:"Lora",Georgia,"Times New Roman",serif;
+  --display-case:none;--display-weight:500;--display-tracking:-.02em;--radius:2px;
+  --hero-sub-font:var(--ui)}
+/* Condensed caps need more size to carry the same weight; a light serif
+   needs room around it. */
+html[data-look="workshop"] h2{font-size:clamp(1.8rem,4vw,2.9rem)}
+html[data-look="workshop"] .card h3{font-size:1.35rem;letter-spacing:.02em}
+html[data-look="editorial"] h1{font-weight:400}
+html[data-look="editorial"] section{padding-block:clamp(3.4rem,8vw,6rem)}
+
 /* ---------- RESPONSIVE ---------- */
 /* A two-column price table is min-width:460px inside a ~350px wrapper on a
    phone, which pushes the price column off-screen behind a horizontal scroll.
@@ -438,7 +499,7 @@ tbody tr:nth-child(even){background:var(--stripe)}
 
 @media (max-width:980px){
   .showcase{grid-template-columns:1fr}
-  .g4,.stats,.people{grid-template-columns:repeat(2,1fr)}
+  .g4,.stats{grid-template-columns:repeat(2,1fr)}
   .fgrid{grid-template-columns:repeat(2,1fr)}
   .split{grid-template-columns:1fr;gap:1.6rem}
   .gallery,.strip{grid-template-columns:repeat(2,1fr)}
@@ -457,7 +518,7 @@ tbody tr:nth-child(even){background:var(--stripe)}
 }
 @media (max-width:640px){
   body{font-size:16px}
-  .g2,.g3,.g4,.stats,.people,.gallery{grid-template-columns:1fr}
+  .g2,.g3,.g4,.stats,.gallery{grid-template-columns:1fr}
   .strip{grid-template-columns:repeat(2,1fr)}
   .fgrid{grid-template-columns:1fr}
   .facts b{min-width:100%}
@@ -465,6 +526,8 @@ tbody tr:nth-child(even){background:var(--stripe)}
   .btn-row .btn{width:100%}
   .beforeafter{grid-template-columns:1fr}
   .trustbar{gap:.4rem 1.2rem;font-size:.8rem}
+  .hero-left.hero-photo::before{background:linear-gradient(180deg,rgba(var(--hero-veil),.72),
+    rgba(var(--hero-veil),.88))}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}

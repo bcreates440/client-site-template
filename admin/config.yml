@@ -156,6 +156,18 @@ collections:
                     default: "primary"
                     options: ["primary", "navy", "ghost", "outline"]
               - { label: "Small note under the buttons", name: "note", widget: "text", required: false }
+              - { label: "Background photograph", name: "image", widget: "image", required: false,
+                  hint: "Optional. A wide photo with room for the heading. Leave empty for a plain colour." }
+              - { label: "Photo width in pixels", name: "image_width", widget: "number", required: false, value_type: "int" }
+              - { label: "Photo height in pixels", name: "image_height", widget: "number", required: false, value_type: "int" }
+              - { label: "Photo description", name: "image_alt", widget: "string", required: false,
+                  hint: "What the photo shows, for people who can't see it." }
+              - { label: "Smaller copy for phones (advanced)", name: "image_mobile", widget: "image", required: false,
+                  hint: "Optional: the same photo about 800 pixels wide. Phones load it instead, so the page opens faster." }
+              - { label: "Part of the photo to keep in view (advanced)", name: "image_position", widget: "string", required: false,
+                  hint: "For example 70% 50% keeps the right-hand side in view on narrow screens." }
+              - { label: "Words on the left", name: "align", widget: "select", required: false, default: "center",
+                  options: ["center", "left"], hint: "Left suits a photo whose subject is on the right." }
 
           # -------------------------------------------------- pagehead -----
           - label: "Page heading"
@@ -677,6 +689,9 @@ collections:
           - { label: "Browser theme colour", name: "theme_color", widget: "string",
               hint: "The colour a phone tints its browser bar with. Match it to --brand in css/styles.css." }
           - { label: "Picture used when a link is shared", name: "share_image", widget: "string" }
+          - { label: "Look (typography and shape)", name: "look", widget: "select", required: false,
+              options: ["workshop", "heritage", "cleanpro", "editorial"],
+              hint: "Changes the heading font and corner shapes across the whole site. Colours are set separately." }
 
       - name: "team"
         label: "Team"
@@ -698,6 +713,8 @@ collections:
               - { label: "Email", name: "email", widget: "string", required: false }
               - { label: "Short note underneath", name: "note", widget: "text", required: false }
               - { label: "Or one line instead of town and phone", name: "detail", widget: "text", required: false }
+              - { label: "Photo (optional)", name: "photo", widget: "image", required: false,
+                  hint: "A portrait of this person, ideally taller than wide. It is cropped to 4:5." }
 
       - name: "nav"
         label: "Navigation menu"

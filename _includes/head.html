@@ -23,6 +23,17 @@
 <meta name="twitter:title" content="{{ page.tw_title | default: page.title }}">
 <meta name="twitter:description" content="{{ page.tw_description | default: page.description }}">
 <meta name="twitter:image" content="{{ site.url }}/{{ s.share_image }}">
+{%- comment -%} Fetch the heading font of this site's look (_data/site.yml) early. {%- endcomment -%}
+{%- case s.look %}
+{%- when 'workshop' %}
+<link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+{%- when 'cleanpro' %}
+<link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+{%- when 'heritage' %}
+<link rel="preload" href="fonts/lora-var.woff2" as="font" type="font/woff2" crossorigin>
+{%- when 'editorial' %}
+<link rel="preload" href="fonts/lora-var.woff2" as="font" type="font/woff2" crossorigin>
+{%- endcase %}
 <link rel="stylesheet" href="css/styles.css">
 {%- comment -%}
   jsonld: true on a page includes _includes/jsonld/<slug>.html if it exists.

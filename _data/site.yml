@@ -35,3 +35,8 @@ built_by_url: "https://jones-uncommon-site.bcreates440.workers.dev"
 
 # --- the picture used when a link is shared on Facebook etc. ----------------
 share_image:  "images/logo.png"
+
+# --- the look: heading font and shape (css/styles.css, "LOOKS") -------------
+# workshop, heritage, cleanpro or editorial. Colours are separate: they live
+# in the token block at the top of css/styles.css.
+look:         "cleanpro"

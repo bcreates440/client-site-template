@@ -2,6 +2,8 @@
   A list of people (team, officers, board - whatever the client calls it).
   Set "source" to a top-level key in _data/team.yml to pull from there, or
   leave it blank and list people right on this block with "people".
+  A person with a "photo" gets a portrait on top of their card, cropped to
+  4:5 - a real photo of that person only, never a stand-in.
 {%- endcomment -%}
 {%- assign b = include.b -%}
 {%- if b.source %}{% assign folk = site.data.team[b.source] %}{% else %}{% assign folk = b.people %}{% endif -%}
@@ -22,7 +24,11 @@
       {%- endif %}
       <ul class="people"{% if b.columns %} style="grid-template-columns:repeat({{ b.columns }},1fr)"{% endif %}>
         {%- for p in folk %}
-        <li class="person">
+        <li class="person{% if p.photo %} person-photo{% endif %}">
+          {%- if p.photo %}
+          <img src="{{ p.photo }}" width="480" height="600" loading="lazy" alt="{{ p.name }}">
+          <div class="pad">
+          {%- endif %}
           <b>{{ p.name }}</b>
           <span class="role">{{ p.role }}</span>
           {%- if p.detail %}
@@ -33,6 +39,9 @@
           {%- endif %}
           {%- if p.note %}
           <p class="btn-note">{{ p.note }}</p>
+          {%- endif %}
+          {%- if p.photo %}
+          </div>
           {%- endif %}
         </li>
         {%- endfor %}

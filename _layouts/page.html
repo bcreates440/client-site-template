@@ -8,7 +8,7 @@
   _includes/blocks/ and one line to the list here.
 {%- endcomment -%}
 <!doctype html>
-<html lang="en">
+<html lang="en"{% if site.data.site.look %} data-look="{{ site.data.site.look }}"{% endif %}>
 <head>
 {%- include head.html %}
 </head>
