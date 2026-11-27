@@ -353,6 +353,8 @@ tbody tr:nth-child(even){background:var(--stripe)}
   padding:1.6rem}
 .sc-narrow::after,.sc-wide::after{content:"";position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(var(--hero-veil),.55),rgba(var(--hero-veil),.15) 45%,rgba(var(--hero-veil),.35))}
+/* Keep faces in frame: a panel crops from a little above centre, where people's heads usually are. */
+.sc-wide{background-position:center 22%}
 .sc-tonal{background-image:none;background-color:var(--brand-deep)}
 .sc-narrow > *,.sc-wide > *{position:relative;z-index:1}
 .sc-eyebrow{color:var(--accent-pale)}
@@ -365,6 +367,12 @@ tbody tr:nth-child(even){background:var(--stripe)}
 .sc-card .sc-note{color:var(--accent);font-weight:600}
 .sc-widetext{color:var(--on-dark);align-self:flex-end;margin:0;
   font-family:var(--ui);text-transform:uppercase;letter-spacing:.09em;font-size:.8rem}
+/* A wide panel with no photo becomes a statement, not an empty box: the line
+   is set large in the heading face, low and left, over a quiet accent rule. */
+.sc-wide.sc-tonal{justify-content:flex-end;background-image:linear-gradient(135deg,var(--brand-deep),var(--brand-2))}
+.sc-wide.sc-tonal .sc-widetext{align-self:flex-start;max-width:22ch;font-family:var(--display);
+  font-weight:var(--display-weight);text-transform:none;letter-spacing:var(--display-tracking);
+  font-size:clamp(1.7rem,3.6vw,2.8rem);line-height:1.12;padding-top:1.1rem;border-top:3px solid var(--accent-pale)}
 
 /* ---------- BIG NUMBER STATEMENT ----------
    One claim made of several figures, the numbers bright and the words around
