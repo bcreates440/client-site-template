@@ -29,5 +29,9 @@ instagram:    ""
 # colour that has to be stated twice - change both together.)
 theme_color:  "#14264F"
 
+# --- the "Built by" credit in the footer ----------------------------------
+# TODO: switch to https://jonesuncommon.com once that domain is live.
+built_by_url: "https://jones-uncommon-site.bcreates440.workers.dev"
+
 # --- the picture used when a link is shared on Facebook etc. ----------------
 share_image:  "images/logo.png"
