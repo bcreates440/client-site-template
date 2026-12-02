@@ -677,6 +677,7 @@ collections:
           Change something here and it changes everywhere it appears - the
           footer of every page, and the data Google reads.
         fields:
+          - { label: "Built by credit link (not shown to clients)", name: "built_by_url", widget: "hidden", required: false }
           - { label: "Business / organization name", name: "org_name", widget: "string" }
           - { label: "One-line description (used in the footer)", name: "org_blurb", widget: "text" }
           - { label: "Address", name: "address", widget: "string" }
