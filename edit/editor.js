@@ -28,8 +28,8 @@ const { check, publish, Conflict, updateSitemap } = await import(`./publish.js${
 const $ = (id) => document.getElementById(id);
 const SITE_ROOT = new URL("../", location.href).href;
 const TOKEN_KEY = "site-editor.token";
-// Email sign-in (client-sites-auth/email). Its sessions start "ses." and its
-// GitHub calls go through it; GitHub sign-ins call GitHub directly.
+// Email sign-in (client-sites-auth/email). Its sessions start "ses." and all
+// GitHub calls go through it. There is no direct GitHub sign-in here.
 const EMAIL_SIGNIN = "https://client-sites-email.bcreates440.workers.dev";
 // Page settings a client should never need to touch (they break links).
 const HIDDEN_PAGE_FIELDS = new Set(["slug", "permalink", "layout", "blocks"]);
@@ -84,28 +84,20 @@ function fail(text) {
 }
 
 // --------------------------------------------------------------- sign-in ---
-// Signed in to the backup editor already? Use that: one sign-in for both.
+// Email sessions only ("ses." tokens, which the sign-in helper limits to the
+// repos that email may edit). A GitHub token left in the browser by an older
+// version of this editor, or by the backup editor, is never used and is cleared.
 function storedToken() {
   try {
-    const sveltia = JSON.parse(localStorage.getItem("sveltia-cms.user") || "null");
-    if (sveltia?.backendName === "github" && sveltia.token) return sveltia.token;
+    const t = localStorage.getItem(TOKEN_KEY) || "";
+    if (t.startsWith("ses.")) return t;
+    if (t) localStorage.removeItem(TOKEN_KEY);
   } catch {}
-  try { return localStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; }
+  return "";
 }
 
-// Same popup handshake Sveltia/Decap use, so each client's existing sign-in
-// worker works unchanged: the popup says "authorizing", we echo it back, and
-// it answers with the token.
-function githubSignInUrl() {
-  const { base_url, auth_endpoint = "auth" } = state.config.backend;
-  const url = new URL(auth_endpoint, base_url.replace(/\/?$/, "/"));
-  url.searchParams.set("provider", "github");
-  url.searchParams.set("site_id", location.hostname);
-  url.searchParams.set("scope", "repo");
-  return url;
-}
-
-// The email sign-in (client-sites-auth/email) answers with the same messages.
+// The email sign-in (client-sites-auth/email) opens a popup: it says
+// "authorizing", we echo it back, and it answers with the session token.
 function signInPopup(url) {
   const popup = window.open(url, "site-editor-signin", "width=600,height=760");
   if (!popup) return Promise.reject(new Error("Your browser blocked the sign-in window. Allow pop-ups for this site and try again."));
@@ -130,7 +122,6 @@ function askToSignIn(message = "") {
   show("screen-signin");
   $("signin-error").textContent = message;
   $("signin-email").onclick = () => signIn(new URL(`${EMAIL_SIGNIN}/login`));
-  $("signin").onclick = () => signIn(githubSignInUrl());
   async function signIn(url) {
     $("signin-error").textContent = "";
     try {
@@ -146,7 +137,7 @@ function askToSignIn(message = "") {
 // ---------------------------------------------------------------- GitHub ---
 class SignedOut extends Error {}
 async function gh(path, opts = {}) {
-  const api = state.token.startsWith("ses.") ? `${EMAIL_SIGNIN}/api` : "https://api.github.com";
+  const api = `${EMAIL_SIGNIN}/api`;
   const res = await fetch(`${api}${path}`, {
     ...opts,
     headers: {

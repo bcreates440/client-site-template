@@ -58,7 +58,7 @@ instead of first, leaving `backend.base_url` as the placeholder until then.
 9. Add the client as a collaborator (**Settings → Collaborators → Add
    people**, **Write** access, not Admin) once they have a GitHub account
    with a verified email.
-10. Open `/edit/`, sign in with GitHub, change one word, Publish, and confirm
+10. Open `/edit/`, sign in with email, change one word, Publish, and confirm
     it shows on the live site a minute later. (Both editors share the sign-in.)
 
 ## What's already wired up
